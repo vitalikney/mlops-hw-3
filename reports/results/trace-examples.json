@@ -1,0 +1,41 @@
+{
+  "created_at": "2026-12-11T14:29:51.665038+00:00",
+  "examples": [
+    {
+      "case_id": "lost-response",
+      "trace_id": "3dd2384d3e712e9ecea7bbad1c58963e",
+      "fault_fired": true,
+      "result": {
+        "http": 200,
+        "client_ms": 507,
+        "result": {
+          "ticket_id": "T1000"
+        }
+      }
+    },
+    {
+      "case_id": "deadline",
+      "trace_id": "bb6abff7ac20d7a35cf53a3b60b29e64",
+      "result": {
+        "http": 200,
+        "client_ms": 374,
+        "events": {
+          "start": [
+            {
+              "request_id": "416e8c5b-66cf-4e56-bbc3-7fe1d74c4b75",
+              "config": "dialogue-v7/baseline",
+              "trace_id": "bb6abff7ac20d7a35cf53a3b60b29e64"
+            }
+          ],
+          "error": [
+            {
+              "code": "timeout",
+              "message": "Запрос занял слишком много времени."
+            }
+          ]
+        },
+        "answer": ""
+      }
+    }
+  ]
+}

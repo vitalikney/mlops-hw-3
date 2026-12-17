@@ -1,0 +1,136 @@
+{
+  "created_at": "2026-12-16T16:15:27.006368+00:00",
+  "examples": [
+    {
+      "case_id": "public-source",
+      "trace_id": "76ec83f61bfabc28b9e213443df5c5ea",
+      "result": {
+        "http": 200,
+        "client_ms": 1987,
+        "events": {
+          "start": [
+            {
+              "request_id": "c03adde0-a825-4ff0-8746-31df081be709",
+              "config": "dialogue-v9/baseline",
+              "trace_id": "76ec83f61bfabc28b9e213443df5c5ea"
+            }
+          ],
+          "tools": [
+            {
+              "names": [
+                "search_knowledge"
+              ]
+            }
+          ],
+          "memory": [
+            {
+              "facts": []
+            }
+          ],
+          "sources": [
+            {
+              "sources": [
+                {
+                  "id": "upload_limits@2",
+                  "title": "Размер загружаемого файла"
+                },
+                {
+                  "id": "storage_quota@1",
+                  "title": "Квота организации"
+                },
+                {
+                  "id": "version_history@1",
+                  "title": "Версии файлов"
+                }
+              ]
+            }
+          ],
+          "text": [
+            {
+              "text": "На тарифе Team лимит одного файла — 1024 МиБ [upload_limits@2]."
+            }
+          ],
+          "done": [
+            {
+              "ttft_ms": 1930,
+              "duration_ms": 1930,
+              "llm_calls": 1,
+              "input_tokens": 313,
+              "output_tokens": 28,
+              "candidates": [
+                {
+                  "id": "upload_limits@2",
+                  "score": 0.8504459319649283,
+                  "chunk_id": 0,
+                  "scope": "public"
+                },
+                {
+                  "id": "storage_quota@1",
+                  "score": 0.6771563778314074,
+                  "chunk_id": 0,
+                  "scope": "public"
+                },
+                {
+                  "id": "version_history@1",
+                  "score": 0.6305612297903161,
+                  "chunk_id": 0,
+                  "scope": "public"
+                },
+                {
+                  "id": "api_limits@2",
+                  "score": 0.5490489566507892,
+                  "chunk_id": 0,
+                  "scope": "public"
+                },
+                {
+                  "id": "deleted_retention@2",
+                  "score": 0.4157341540019306,
+                  "chunk_id": 0,
+                  "scope": "public"
+                }
+              ],
+              "excluded": []
+            }
+          ]
+        },
+        "answer": "На тарифе Team лимит одного файла — 1024 МиБ [upload_limits@2]."
+      }
+    },
+    {
+      "case_id": "lost-response",
+      "trace_id": "1a31ea683e82bf20cf3db271802b3ed8",
+      "fault_fired": true,
+      "result": {
+        "http": 200,
+        "client_ms": 147,
+        "result": {
+          "ticket_id": "T1000"
+        }
+      }
+    },
+    {
+      "case_id": "deadline",
+      "trace_id": "4b1c5b5c164134174d9adbed0f3a8afe",
+      "result": {
+        "http": 200,
+        "client_ms": 193,
+        "events": {
+          "start": [
+            {
+              "request_id": "790452bd-ef39-49f9-8fdb-63c981c11690",
+              "config": "dialogue-v9/baseline",
+              "trace_id": "4b1c5b5c164134174d9adbed0f3a8afe"
+            }
+          ],
+          "error": [
+            {
+              "code": "timeout",
+              "message": "Запрос занял слишком много времени."
+            }
+          ]
+        },
+        "answer": ""
+      }
+    }
+  ]
+}

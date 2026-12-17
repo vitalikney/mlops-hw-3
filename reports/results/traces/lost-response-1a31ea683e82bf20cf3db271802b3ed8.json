@@ -1,0 +1,186 @@
+{
+  "data": [
+    {
+      "traceID": "1a31ea683e82bf20cf3db271802b3ed8",
+      "spans": [
+        {
+          "traceID": "1a31ea683e82bf20cf3db271802b3ed8",
+          "spanID": "1b84e27a3e3d0e3a",
+          "operationName": "domain.identity",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "1a31ea683e82bf20cf3db271802b3ed8",
+              "spanID": "0953acba0d61a6ac"
+            }
+          ],
+          "startTime": 1797437726679798,
+          "duration": 13158,
+          "tags": [
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "1a31ea683e82bf20cf3db271802b3ed8",
+          "spanID": "c67bda0a6acd010a",
+          "operationName": "domain.create_ticket",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "1a31ea683e82bf20cf3db271802b3ed8",
+              "spanID": "0953acba0d61a6ac"
+            }
+          ],
+          "startTime": 1797437726734344,
+          "duration": 32154,
+          "tags": [
+            {
+              "key": "attempt",
+              "type": "int64",
+              "value": 1
+            },
+            {
+              "key": "error",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "key": "error.type",
+              "type": "string",
+              "value": "RemoteProtocolError"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "otel.status_code",
+              "type": "string",
+              "value": "ERROR"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "1a31ea683e82bf20cf3db271802b3ed8",
+          "spanID": "eef45c27d6fc30b9",
+          "operationName": "domain.create_ticket",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "1a31ea683e82bf20cf3db271802b3ed8",
+              "spanID": "0953acba0d61a6ac"
+            }
+          ],
+          "startTime": 1797437726766601,
+          "duration": 24038,
+          "tags": [
+            {
+              "key": "attempt",
+              "type": "int64",
+              "value": 2
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "1a31ea683e82bf20cf3db271802b3ed8",
+          "spanID": "0953acba0d61a6ac",
+          "operationName": "demo.confirmation",
+          "references": [],
+          "startTime": 1797437726657642,
+          "duration": 147502,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "scenario",
+              "type": "string",
+              "value": "lost response after commit"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "nimbusdesk",
+          "tags": [
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "python"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.34.1"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    }
+  ],
+  "total": 0,
+  "limit": 0,
+  "offset": 0,
+  "errors": null
+}

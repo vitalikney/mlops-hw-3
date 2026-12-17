@@ -1,0 +1,109 @@
+name: mlops-hw3-nimbusdesk
+
+x-python-service: &python-service
+  build: .
+  image: mlops-hw3-nimbusdesk:local
+  environment: &database-env
+    DATABASE_URL: postgresql://nimbus:nimbus-local@db:5432/nimbus
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.0-pg16
+    environment:
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: nimbus-local
+      POSTGRES_DB: nimbus
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "nimbus", "-d", "nimbus"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  domain:
+    <<: *python-service
+    command: ["uvicorn", "nimbusdesk.domain:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      <<: *database-env
+      NIMBUS_TOKEN_ALICE: ${NIMBUS_TOKEN_ALICE:-}
+      NIMBUS_TOKEN_ANTON: ${NIMBUS_TOKEN_ANTON:-}
+      NIMBUS_TOKEN_OLGA: ${NIMBUS_TOKEN_OLGA:-}
+      NIMBUS_TOKEN_BORIS: ${NIMBUS_TOKEN_BORIS:-}
+      DOMAIN_WRITE_TOKEN: ${DOMAIN_WRITE_TOKEN:-}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  traces:
+    image: jaegertracing/jaeger:2.0.0
+    command: ["--config", "/etc/nimbusdesk/jaeger.yaml"]
+    volumes:
+      - ./jaeger.yaml:/etc/nimbusdesk/jaeger.yaml:ro
+    ports:
+      - "127.0.0.1:16686:16686"
+
+  app:
+    <<: *python-service
+    command: ["uvicorn", "nimbusdesk.app:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      <<: *database-env
+      DOMAIN_URL: http://domain:8001
+      TRACES_URL: http://traces:16686/api/services
+      FASTEMBED_CACHE_PATH: /var/cache/nimbusdesk
+      XDG_CACHE_HOME: /var/cache/nimbusdesk
+      HF_HOME: /var/cache/nimbusdesk/huggingface
+      OLLAMA_URL: ${OLLAMA_URL:-}
+      DOMAIN_WRITE_TOKEN: ${DOMAIN_WRITE_TOKEN:-}
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://traces:4318/v1/traces
+      NIMBUS_CONFIG: ${CONFIG:-baseline}
+      LAB_DATABASE_URL: postgresql://nimbus:nimbus-lab@eval-db:5432/postgres
+    volumes:
+      - embedding_models:/var/cache/nimbusdesk
+      - ./reports/results:/artifacts
+    depends_on:
+      db:
+        condition: service_healthy
+      domain:
+        condition: service_healthy
+      traces:
+        condition: service_started
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready', timeout=4)"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  ollama:
+    profiles: ["local-model"]
+    image: ollama/ollama:0.12.11
+    environment:
+      OLLAMA_NUM_PARALLEL: "1"
+    volumes:
+      - language_models:/root/.ollama
+
+  eval-db:
+    profiles: ["experiments"]
+    image: pgvector/pgvector:0.8.0-pg16
+    environment:
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: nimbus-lab
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "nimbus", "-d", "postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  database:
+  embedding_models:
+  language_models:

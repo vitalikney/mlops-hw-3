@@ -1,0 +1,221 @@
+{
+  "data": [
+    {
+      "traceID": "4b1c5b5c164134174d9adbed0f3a8afe",
+      "spans": [
+        {
+          "traceID": "4b1c5b5c164134174d9adbed0f3a8afe",
+          "spanID": "e58d34114c18eee3",
+          "operationName": "llm.plan",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "4b1c5b5c164134174d9adbed0f3a8afe",
+              "spanID": "a721c64866e3522b"
+            }
+          ],
+          "startTime": 1797437726881215,
+          "duration": 99728,
+          "tags": [
+            {
+              "key": "cost_status",
+              "type": "string",
+              "value": "local_compute"
+            },
+            {
+              "key": "error",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "key": "error.type",
+              "type": "string",
+              "value": "CancelledError"
+            },
+            {
+              "key": "llm.attempt",
+              "type": "int64",
+              "value": 1
+            },
+            {
+              "key": "max_output_tokens",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "model",
+              "type": "string",
+              "value": "qwen2.5:1.5b"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "otel.status_code",
+              "type": "string",
+              "value": "ERROR"
+            },
+            {
+              "key": "prompt_version",
+              "type": "string",
+              "value": "dialogue-v9/baseline"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "temperature",
+              "type": "int64",
+              "value": 0
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "4b1c5b5c164134174d9adbed0f3a8afe",
+          "spanID": "be3fbb10a13cdb6c",
+          "operationName": "persist",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "4b1c5b5c164134174d9adbed0f3a8afe",
+              "spanID": "a721c64866e3522b"
+            }
+          ],
+          "startTime": 1797437726981205,
+          "duration": 14702,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "state",
+              "type": "string",
+              "value": "failed"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "4b1c5b5c164134174d9adbed0f3a8afe",
+          "spanID": "a721c64866e3522b",
+          "operationName": "dialogue.message",
+          "references": [],
+          "startTime": 1797437726859415,
+          "duration": 136942,
+          "tags": [
+            {
+              "key": "configuration",
+              "type": "string",
+              "value": "dialogue-v9/baseline"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "request.duration_ms",
+              "type": "int64",
+              "value": 140
+            },
+            {
+              "key": "request.state",
+              "type": "string",
+              "value": "failed"
+            },
+            {
+              "key": "request_id",
+              "type": "string",
+              "value": "790452bd-ef39-49f9-8fdb-63c981c11690"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "4b1c5b5c164134174d9adbed0f3a8afe",
+          "spanID": "52ff97ae7f07c1cb",
+          "operationName": "history",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "4b1c5b5c164134174d9adbed0f3a8afe",
+              "spanID": "a721c64866e3522b"
+            }
+          ],
+          "startTime": 1797437726880518,
+          "duration": 41,
+          "tags": [
+            {
+              "key": "loaded_turns",
+              "type": "int64",
+              "value": 1
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "nimbusdesk",
+          "tags": [
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "python"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.34.1"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    }
+  ],
+  "total": 0,
+  "limit": 0,
+  "offset": 0,
+  "errors": null
+}

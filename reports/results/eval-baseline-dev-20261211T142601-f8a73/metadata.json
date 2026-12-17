@@ -1,0 +1,35 @@
+{
+  "started_at": "2026-12-11T14:26:01.521977+00:00",
+  "config": "dialogue-v7/baseline",
+  "model": "qwen2.5:1.5b",
+  "generation_options": {
+    "temperature": 0,
+    "context_tokens": 4096
+  },
+  "source_limit": 3,
+  "sha256": {
+    "data/cases_dev.jsonl": "6ac57f889acc294819b41077b18d2a113a8ce56d50e5aa6cbd2c756b24b72681",
+    "data/cases_eval.jsonl": "2b7a99422a0fedee99c6735a83d353f94f6248046f63e2876c80192b9c6ab06d",
+    "data/cases_own.jsonl": "c7fa8031e22b466b2e9a0606bbbf997f6f8cd3add73ae161956955dbeb018f5a",
+    "data/knowledge.jsonl": "93cc92b97059436f7b93ae801407b816ed42e13dcf5f752eb748ee3b31043d48",
+    "data/service_state.json": "571b6079805ef01ba11b5133d891bcad5383c476d8e473b35f4d6e5865575d4b",
+    "nimbusdesk/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nimbusdesk/agent.py": "f30ae56d69f6fc23d757e040d8d2a10915ca98b2d583abaed9e497e62e6f9a83",
+    "nimbusdesk/app.py": "2a6a8dc0bfb142f8562ffb8937cdebc99ddac68b86375fe108d4182898dbd975",
+    "nimbusdesk/database.py": "1cfa434b9bc0df37bf7952670db4112a927a38ac3075cdff79c7685b520c940a",
+    "nimbusdesk/dialogue.toml": "6ed13e9cd246db9f0957da94b9e743137004cb912c27023b74692875c5628b6b",
+    "nimbusdesk/dialogues.py": "84d76ac1ea45519917e3ff41b8de0f71e0362b688f3ea65fcfd16ccdc2501159",
+    "nimbusdesk/domain.py": "b85f54994f51d1540c1b704ecd6debbfaa4096bf5e3c58acf576d32059ee6f80",
+    "nimbusdesk/knowledge.py": "4571d6d7d4edb7539797f26a372dbbfe4a256649951d3fb08325d967cdb6e9de",
+    "nimbusdesk/memory.py": "2bf2ae8715989d1102157ec23b0a86213ecbef26f36b73f00b13165e33180b1f",
+    "nimbusdesk/proposals.py": "c0b8f8d82e1490b5c903dec60e944eb1b1f7a974c5ea01bd0664051e7f950f9d",
+    "nimbusdesk/schema.sql": "79fd9f8dedff75ac0f78f82f6f2a13219997dae79ebbc8be2ce5a7355a8cba43",
+    "nimbusdesk/seed.py": "186933488578b1bb570eb6672de690b716412ca7450168afd68b0c1572a59172",
+    "nimbusdesk/support.py": "9259176939c12188c0837b07c5defb175cba2656a991195a7df6682d16584918",
+    "nimbusdesk/support.toml": "497f27a1ca087d7af8a334ee586a9ece20244f6f9b05ba704c6bf8b5cda9f297",
+    "nimbusdesk/telemetry.py": "01fa3dee383e0d5078676b12b569171dfbd1253b04d6bb8f95b9fc84ea69f35e",
+    "nimbusdesk/ticket_models.py": "5cf81a7ef3ec09dc70b60e9e796ae4384f5895bded344ca8adc586331cfb9941",
+    "tools/experiment.py": "be27500426973461c19dc5811cbdf03f5c9d8a0c5f189fe75dbc5c3dfac274ad"
+  },
+  "transport": "ASGI + HTTP Ollama"
+}

@@ -1,0 +1,30 @@
+{
+  "created_at": "2026-12-11T14:33:28.339918+00:00",
+  "mode": "fresh application process, shared database",
+  "steps": [
+    {
+      "dialogue_id": "a765ad65-ccd9-4c58-96b6-f5c578a8971c",
+      "config": "dialogue-v7/baseline",
+      "before": 0,
+      "after": 1,
+      "answer": "Текущий тариф для организации составляет Team план.",
+      "trace_id": "e47c80950c58b15c748641bf124994a6"
+    },
+    {
+      "dialogue_id": "a765ad65-ccd9-4c58-96b6-f5c578a8971c",
+      "config": "dialogue-v7/candidate",
+      "before": 1,
+      "after": 2,
+      "answer": "Текущий тариф для организации составляет Team план.",
+      "trace_id": "15b10b47cd4e56065fff7cb928626d77"
+    },
+    {
+      "dialogue_id": "a765ad65-ccd9-4c58-96b6-f5c578a8971c",
+      "config": "dialogue-v7/baseline",
+      "before": 2,
+      "after": 3,
+      "answer": "Текущий тариф для организации составляет Team план.",
+      "trace_id": "be7b964d6c32192091f99da3dbf22961"
+    }
+  ]
+}
